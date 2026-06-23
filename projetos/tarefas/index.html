@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicação de lista de tarefas com armazenamento local.">
+  <title>Lista de tarefas | Projeto de portfólio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back-link" href="../../index.html#projetos">← Voltar ao portfólio</a>
+      <p class="eyebrow">Projeto 01 · Produtividade</p>
+      <h1>Organize o dia.<br><span>Libere a mente.</span></h1>
+      <p class="intro">Uma lista simples e eficiente. Suas tarefas ficam salvas neste dispositivo, mesmo depois de fechar a página.</p>
+    </header>
+
+    <section class="todo-app" aria-labelledby="todo-title">
+      <div class="app-heading">
+        <div>
+          <p class="today" data-date></p>
+          <h2 id="todo-title">Minhas tarefas</h2>
+        </div>
+        <div class="progress" aria-label="Progresso das tarefas">
+          <strong data-progress>0%</strong>
+          <span>concluído</span>
+        </div>
+      </div>
+
+      <form class="add-form" data-form>
+        <label class="sr-only" for="new-task">Nova tarefa</label>
+        <input id="new-task" name="task" type="text" maxlength="100" placeholder="O que precisa ser feito?" autocomplete="off" required>
+        <button type="submit" aria-label="Adicionar tarefa">+</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar tarefas">
+          <button class="active" type="button" data-filter="all">Todas</button>
+          <button type="button" data-filter="active">Pendentes</button>
+          <button type="button" data-filter="completed">Concluídas</button>
+        </div>
+        <button class="clear-button" type="button" data-clear>Limpar concluídas</button>
+      </div>
+
+      <ul class="task-list" data-list aria-live="polite"></ul>
+
+      <div class="empty-state" data-empty hidden>
+        <span aria-hidden="true">✓</span>
+        <h3>Tudo organizado por aqui.</h3>
+        <p>Adicione uma tarefa para começar.</p>
+      </div>
+
+      <footer class="app-footer">
+        <span data-count>0 tarefas pendentes</span>
+        <span>Salvo automaticamente</span>
+      </footer>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <label>
+        <input type="checkbox">
+        <span class="custom-check" aria-hidden="true">✓</span>
+        <span class="task-text"></span>
+      </label>
+      <button class="delete-button" type="button" aria-label="Excluir tarefa">×</button>
+    </li>
+  </template>
+</body>
+</html>
